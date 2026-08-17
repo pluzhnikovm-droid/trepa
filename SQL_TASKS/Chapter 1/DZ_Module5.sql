@@ -61,3 +61,36 @@ select event_id, Событие, Локация, Опасность
 from stat 
 where Опасность >= 8
 order by event_id
+
+--- 7 - Выведите event_id событий с максимальным risk_level в таблице events (может быть несколько)
+select events.event_id
+from events
+where risk_level = (
+select max(risk_level)
+from events
+)
+
+--- 8 - Выведите квесты с наградой не меньше 200. Покажите quest_id и quest_name.
+select quest_id, quest_name
+from quests 
+where reward_gold >= 200
+
+--- 9 - Посчитайте долю успешных квестов среди тех, где success не NULL (успешный = success=1).
+with ss as (
+select quests.quest_id, quests.quest_name, quests.success
+from quests 
+where quests.success is not null
+)
+select round(((select count(success) * 1.0 from ss where success = 1) / (select count(success) from ss)), 4) as доля
+
+--- 10 - Найдите локации, где средняя длительность событий с заполненным end_day выше средней длительности по всем таким событиям.
+select locations.name, avg(end_day - start_day + 1)
+from events join locations 
+on events.location_id = locations.location_id 
+where end_day is not null
+group by locations.name
+having avg(end_day - start_day + 1) > (
+select avg(end_day - start_day+ 1)
+from events
+where end_day is not null
+)
