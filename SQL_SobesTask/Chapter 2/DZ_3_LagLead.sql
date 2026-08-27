@@ -36,3 +36,32 @@ from ticket_status
 select *
 from dd
 where st is null or status != st
+
+--- 7 - Для каждого визита покажите количество дней до следующего визита клиента
+select client_id, visit_dt,
+lead(visit_dt, 0, 1) over (partition by client_id order by visit_dt) - visit_dt as cnt_d
+from visits 
+
+--- 8 - Посчитайте изменение остатка товара относительно предыдущей инвентаризации
+select sku_id, stock_dt, stock_cnt,
+stock_cnt - lag(stock_cnt) over (partition by sku_id order by stock_dt) as st_dt
+from stock 
+
+--- 9 - Найдите дни, когда выручка стала меньше предыдущего дня.
+with dd as (
+select dt, amount,
+lag(amount) over (order by dt) as ld 
+from revenue
+)
+select *
+from dd
+where amount < ld 
+
+--- 10 - Найдите даты, после которых следующее событие наступило не на следующий день.
+with dd as (
+select event_dt, lead(event_dt) over (order by event_dt) - event_dt as cnt
+from calendar_events
+)
+select *
+from dd 
+where cnt > 1
