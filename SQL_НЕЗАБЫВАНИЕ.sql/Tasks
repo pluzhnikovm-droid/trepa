@@ -1,0 +1,49 @@
+ТАБЛИЧКИ
+
+CREATE TABLE employees (
+    id SERIAL PRIMARY KEY,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    department_id INT,
+    salary NUMERIC,
+    hire_date DATE
+);
+
+CREATE TABLE departments (
+    department_id SERIAL PRIMARY KEY,
+    department_name VARCHAR(50)
+);
+
+CREATE TABLE orders (
+    order_id SERIAL PRIMARY KEY,
+    customer_id INT,
+    order_date DATE,
+    amount NUMERIC
+);
+
+CREATE TABLE customers (
+    customer_id SERIAL PRIMARY KEY,
+    customer_name VARCHAR(100)
+
+--- 1 - Найдите топ-3 сотрудников в каждом отделе по зарплате, выведите их имена, отделы и ранг. Исключите сотрудников с зарплатой ниже 30000.
+with dd as (Select employees.id, employees.first_name, employees.last_name,
+ employees.department_id,
+ rank() over (partition by employees.department_id order by employees.salary desc) as rnk
+ from employees
+ where salary >= 30000 
+)
+select first_name, last_name,
+department_id, rnk 
+ from dd
+ where rnk <= 3
+
+--- 2 - Выведите сотрудников, чья зарплата выше средней по их отделу,
+--- с указанием отдела и разницы от средней зарплаты.
+with dd as (
+    select *, avg(salary) over (partition by department_id) as avgg,
+(salary - avg(salary) over (partition by department_id)) as diff
+from employees
+)
+select *
+from dd
+where salary > avgg
