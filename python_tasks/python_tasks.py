@@ -179,3 +179,172 @@ def pair_lists(lst1, lst2):
     lst33.append(tuple22)
     return lst33
 print(pair_lists([1, 2], ["a", "b"]))  # [(1, "a"), (2, "b")]
+
+# 21. Проверить, является ли строка строкой с уникальными символами
+def has_unique_chars(s):
+    uniq = s
+    uniq2 = set(s)
+    if len(uniq) == len(uniq2):
+        return True
+    else:
+        return False
+
+print(has_unique_chars("abcdef"))  # True
+print(has_unique_chars("aabbcc"))  # False
+
+# 22. Найти индекс первого вхождения символа в строке
+def first_occurrence(s, char):
+    c = s.index(char)
+    return c
+
+print(first_occurrence("hello", "l"))  # 2
+
+# 23. Проверить, является ли число простым
+def is_prime(n):
+    if n < 2: 
+        return False
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+    return True 
+
+print(is_prime(7))  # True
+print(is_prime(4))  # False
+
+# 24. Найти количество слов в строке
+def word_count(s):
+    c = s.split()
+    counter = 0
+    for i in c:
+        counter += 1
+    return counter
+
+print(word_count("hello world"))  # 2
+
+# 25. Найти наибольшее число из двух
+def max_of_two(a, b):
+    mx = max(a, b)
+    return mx
+
+print(max_of_two(3, 5))  # 5
+
+# 26. Найти наименьшее число из двух
+def min_of_two(a, b):
+    mn = min(a, b)
+    return mn
+
+print(min_of_two(3, 5))  # 3
+
+# 27. Проверить, является ли строка числом
+def is_number(s):
+    try:
+        int(s)
+        return True
+    except ValueError:
+        return False
+    
+
+print(is_number("123"))  # True
+print(is_number("abc"))  # False
+
+# 28. Найти длину строки
+def string_length(s):
+    l = len(s)
+    return l
+
+print(string_length("hello"))  # 5
+
+# 29. Найти индекс последнего вхождения символа в строке
+def last_occurrence(s, char):
+    return s.rindex(char)
+
+
+print(last_occurrence("hello", "l"))  # 3
+
+# 30. Проверить, является ли строка пустой
+def is_empty(s):
+    if len(s) == 0:
+        return True
+    else:
+        return False
+
+print(is_empty(""))  # True
+print(is_empty("hello"))  # False
+
+# 31. Перевести строку в нижний регистр
+def to_lower_case(s):
+    return s.lower()
+
+print(to_lower_case("HELLO"))  # "hello"
+
+# 32. Перевести строку в верхний регистр
+def to_upper_case(s):
+    return s.upper()
+
+print(to_upper_case("hello"))  # "HELLO"
+
+# 33. Найти разницу двух списков
+def list_difference(lst1, lst2):
+    b = set(lst1) - set(lst2)
+    return list(b)
+
+print(list_difference([1, 2, 3], [2, 3, 4]))  # [1]
+
+# 34. Найти индекс элемента в списке
+def find_index(lst, value):
+    return lst.index(value)
+
+print(find_index([1, 2, 3], 2))  # 1
+
+# 35. Проверить, является ли число четным
+def is_even(n):
+    if n % 2 == 0:
+        return True
+    return False
+
+print(is_even(4))  # True
+print(is_even(5))  # False
+
+# 36. Проверить, является ли число нечетным
+def is_odd(n):
+    if n % 2 != 0:
+            return True
+    return False
+
+print(is_odd(5))  # True
+print(is_odd(4))  # False
+
+# 37. Найти второе по величине число в списке
+def second_largest(lst):
+    b = lst.copy()
+    b.remove(max(b))
+    b = max(b)
+    return b
+
+print(second_largest([1, 2, 3, 4]))  # 3
+
+# 38. Поменять местами два элемента списка
+def swap_elements(lst, i, j):
+    lst[i], lst[j] = lst[j], lst[i]
+    return lst
+
+print(swap_elements([1, 2, 3], 0, 2))  # [3, 2, 1]
+
+# 39. Найти общие элементы двух строк
+def common_chars(s1, s2):
+    b1 = set(s1)
+    b2 = set(s2)
+    b3 = b1 & b2
+    return list(b3)
+
+print(common_chars("abc", "bcd"))  # ['b', 'c']
+
+# 40. Проверить, является ли число палиндромом
+def is_number_palindrome(n):
+    n2 = str(n)
+    if n2 == n2[::-1]:
+        return True
+    return False
+
+print(is_number_palindrome(121))  # True
+print(is_number_palindrome(123))  # False

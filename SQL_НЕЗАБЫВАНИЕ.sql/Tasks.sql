@@ -394,3 +394,25 @@ from employees
 select id, salary 
 from dd
 where salary < sum_dep * 0.1 
+
+--- 40 - Найдите заказы, где сумма заказа выше суммы всех предыдущих заказов клиента в том же году.
+select order_id, amount, customer_id
+from orders o1
+where amount > coalesce((
+    select sum(amount)
+    from orders o2
+    where o1.customer_id = o2.customer_id 
+      and extract('year' from o1.order_date) = extract('year' from o2.order_date)
+      and o2.order_date < o1.order_date
+), 0)
+
+--- 41 - Выведите сотрудников, чья зарплата выше средней зарплаты их отдела за предыдущий год найма.
+select id, salary
+from employees e1
+where salary > (
+    select avg(salary)
+    from employees e2
+    where e1.department_id = e2.department_id
+    and extract('year' from e2.hire_date) = extract('year' from e1.hire_date) - 1
+
+)
