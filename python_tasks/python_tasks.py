@@ -348,3 +348,112 @@ def is_number_palindrome(n):
 
 print(is_number_palindrome(121))  # True
 print(is_number_palindrome(123))  # False
+
+def sum_primes(n):
+    s = 0
+    for i in range(2, n + 1):
+        for j in range(2, i):
+            if i % j == 0:
+                break
+        else:
+            s += i
+    return s
+print(sum_primes(10))  # 17 (2 + 3 + 5 + 7)
+
+# 42. Удалить дубликаты из списка, сохранив порядок
+def remove_duplicates_ordered(lst):
+    r = []
+    for i in lst:
+        if i not in r:
+            r.append(i)
+    return r
+print(remove_duplicates_ordered([1, 2, 2, 3, 3]))  # [1, 2, 3]
+
+# 43. Проверить, является ли строка панграммой
+def is_pangram(s):
+    a = 'qwertyuiopasdfghjklzxcvbnm'
+    s2 = s.lower()
+    for i in s2:
+        if i not in a:
+            return False
+        else:
+            return True
+print(is_pangram("the quick brown fox jumps over the lazy dog"))  # True
+
+# 44. Найти пересечение двух списков
+def list_intersection(lst1, lst2):
+    s1 = set(lst1)
+    s2 = set(lst2)
+    s3  = s1 & s2
+    return list(s3)
+
+print(list_intersection([1, 2, 3], [2, 3, 4]))  # [2, 3]
+
+# 45. Найти наибольшую общую подстроку двух строк
+def longest_common_substring(s1, s2):
+    max_sub = ""
+    current = ""
+    for char in s1:
+        if current + char in s2:
+            current += char
+            if len(current) > len(max_sub):
+                max_sub = current
+        else:
+            current = char if char in s2 else ""
+    return max_sub
+print(longest_common_substring("abcdef", "zcdemf"))  # "cd"
+
+# 46. Найти произведение всех элементов списка
+def product_of_list(lst):
+    s = 1
+    for i in range(len(lst)):
+        s *= lst[i] 
+    return s
+
+print(product_of_list([1, 2, 3, 4]))  # 24
+
+# 47. Проверить, является ли список монотонным
+def is_monotonic(lst):
+    inc = True
+    dec = True
+    for i in range(len(lst) - 1):
+        if lst[i] > lst[i + 1]:
+            inc = False 
+        if lst[i] < lst[i + 1]:
+            dec = False 
+    return inc or dec
+print(is_monotonic([1, 2, 3]))  # True
+
+# 48. Найти первый неповторяющийся символ в строке
+def first_unique_char(s):
+    a = {}
+    for i in s:
+        if i in a:
+            a[i] += 1
+        else: 
+            a[i] = 1
+    return a
+    for i in s:
+        if a[i] == 1:
+            return i
+    return None
+print(first_unique_char("swiss"))  # "w"
+
+# 49. Найти все перестановки строки
+import itertools
+def string_permutations(s):
+    r = []
+    a = itertools.permutations(s)
+    for i in a:
+        w = ''.join(i)
+        r.append(w)
+    return r
+print(string_permutations("abc"))  # ['abc', 'acb', 'bac', 'bca', 'cab', 'cba']
+
+# 50. Проверить, можно ли составить строку из слов в списке
+def can_form_string(words, target):
+    if words[0] + words[1] == target:
+        return True
+    return False
+
+print(can_form_string(["hello", "world"], "helloworld"))  # True
