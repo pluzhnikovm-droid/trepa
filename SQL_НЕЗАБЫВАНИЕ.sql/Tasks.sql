@@ -416,3 +416,31 @@ where salary > (
     and extract('year' from e2.hire_date) = extract('year' from e1.hire_date) - 1
 
 )
+
+--- 42 - Покажите клиентов, у которых максимальная сумма заказа за месяц превышает 10000, и их заказы.
+with dd as (
+    select order_id, customer_id, amount, order_date, max(amount) over (partition by customer_id,
+    date_trunc('month', order_date) as mx)
+    from orders
+)
+select order_id, customer_id, amount, order_date
+from dd 
+where mx > 10000
+
+--- 43 - Выведите сотрудников, чья зарплата равна минимальной зарплате их отдела, и укажите их отдел.
+with dd as (
+    select id, salary, department_id, min(salary) over (partition by department_id) as mn
+from employees
+)
+select id, department_id, salary
+from dd 
+where salary = mn
+
+--- 44 - Найдите заказы, где сумма заказа выше средней суммы заказов за предыдущие 3 месяца.
+select order_id, amount
+from orders
+where amount > (
+    select avg(amount)
+    from orders
+    where order_date >= now() - interval '3 month'
+)
