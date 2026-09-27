@@ -444,3 +444,37 @@ where amount > (
     from orders
     where order_date >= now() - interval '3 month'
 )
+
+--- 45 - Выведите сотрудников, чья зарплата выше средней зарплаты сотрудников с более поздней датой найма 
+--- в том же отделе.
+select id, salary 
+from employees e1
+where salary > (
+    select avg(salary)
+    from employees e2
+    where e1.department_id = e2.department_id
+    and e1.hire_date < e2.hire_date
+)
+
+--- 46 - Покажите клиентов, у которых сумма заказов за каждый квартал 2024 года превышает 5000.
+with dd as (
+    select customer_id, extract(quarter from order_date)) as qs, sum(amount) as sm
+from orders
+where order_date >= '2024-01-01' AND order_date < '2025-01-01'
+group by customer_id, extract(quarter from order_date)) as qs
+)
+select customer_id
+from dd 
+where sm > 5000
+group by customer_id
+having count(distinct qs) = 4
+
+--- 47 - Выведите сотрудников, чья зарплата равна второй по величине зарплате в их отделе.
+with dd as (
+    select id, dense_rank() over (partition by department_id order by salary desc) as dr
+from employees
+)
+select id
+from dd
+where dr = 2
+
