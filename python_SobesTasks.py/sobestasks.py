@@ -422,3 +422,92 @@ def compresss(n):
     new += n[-1] + str(c)
     return new
 print(compresss('aaabbc'))
+
+#45
+def decompress(n):
+    if len(n) == 0:
+        return ''
+    new = ''
+    for i in range(0, len(n), 2):
+        new += n[i] * int(n[i + 1])
+    return new
+print(decompress('a3b2'))
+
+#46
+def is_anagram(a, b):
+    if len(a) != len(b):
+        return False
+    dict1 = {}
+    dict2 = {}
+    for i in range(len(a)):
+        if a[i] in dict1:
+            dict1[a[i]] += 1
+        else:
+            dict1[a[i]] = 1
+    for i in range(len(b)):
+        if b[i] in dict2:
+            dict2[b[i]] += 1
+        else:
+            dict2[b[i]] = 1
+    return dict1 == dict2
+print(is_anagram('listen', 'silent'))
+
+#47
+def cc(n):
+    if n == '':
+        return 0
+    rec = 0
+    for i in range(len(n)):
+        a = ''
+        for j in range(i, len(n)):
+            if n[j] not in a:
+                a += n[j]
+            else:
+                break
+            if len(a) > rec:
+                rec = len(a)
+    return rec
+
+print(cc('abcdabcdd'))
+
+#48
+def findsub(s, sub):
+    if sub == '':
+        return 0
+    for i in range(len(s) - len(sub) + 1):
+        match = True 
+        for j in range(len(sub)):
+            if s[i + j] != sub[j]:
+                match = False 
+                break        
+        if match:
+            return i
+    return -1
+print(findsub('banana', 'ana'))
+
+#49
+def transpose(m):
+    if not m:
+        return []
+    rows = len(m)
+    cols = len(m[0])
+    res = []
+    for col in range(cols):
+        new_row = []
+        for row in range(rows):
+            new_row.append(m[row][col])
+        res.append(new_row)
+        
+    return res
+print(transpose([[1, 2, 3], [4, 5, 6]]))
+
+#50
+def symmetric(m):
+    if not m:
+        return True
+    for i in range(len(m)):
+        for j in range(len(m)):
+            if m[i][j] != m[j][i]:
+                return False
+    return True
+print(symmetric([[1, 2], [2, 1]]))
