@@ -478,3 +478,11 @@ select id
 from dd
 where dr = 2
 
+--- 48 - Найдите заказы, где сумма заказа составляет менее 5% от общей суммы заказов клиента.
+select order_id, customer_id, amount
+from orders o1
+where amount < (
+    select sum(amount) * 0.05
+    from orders o2
+    where o1.customer_id = o2.customer_id
+)
