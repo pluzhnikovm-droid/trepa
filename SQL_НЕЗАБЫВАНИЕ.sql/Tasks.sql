@@ -486,3 +486,21 @@ where amount < (
     from orders o2
     where o1.customer_id = o2.customer_id
 )
+
+--- 49 - Выведите сотрудников, нанятых в тот же месяц, что и самый первый сотрудник их отдела.
+with dd as (
+    select id, hire_date, MIN(hire_date) OVER (PARTITION BY department_id) as dr
+from employee
+)
+select id, hire_date
+from dd
+where EXTRACT(MONTH FROM hire_date) = EXTRACT(MONTH FROM first_hire_date)
+
+--- 50 - Покажите клиентов, у которых каждый заказ имеет сумму выше средней суммы всех их заказов.
+select customer_id
+from orders
+group by customer_id
+having min(amount) > (
+    select avg(amount)
+    from orders
+)
