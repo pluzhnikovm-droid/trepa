@@ -504,3 +504,24 @@ having min(amount) > (
     select avg(amount)
     from orders
 )
+
+--- 1 - Найдите топ-3 сотрудников в каждом отделе по зарплате, выведите их имена, отделы и ранг.
+--- Исключите сотрудников с зарплатой ниже 30000.
+with dd as (
+    select id, department_id, dense_rank() over (partition by department_id order by salary desc) as dr
+from employees
+where salary >= 30000
+)
+select id, department_id, dr
+from dd
+where dr <= 3
+
+--- 2 - Выведите сотрудников, чья зарплата выше средней по их отделу,
+--- с указанием отдела и разницы от средней зарплаты.
+with dd as (
+    select id, department_id, salary, avg(salary) over (partition by department_id) as avgg
+    from employee
+)
+select id, department_id, salary - avgg
+from dd
+where salary > avgg
