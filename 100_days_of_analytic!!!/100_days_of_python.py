@@ -83,3 +83,13 @@ def naksum(n):
         sp.append(summ)
     return sp
 print(naksum(nums))
+
+#9 Верните разности соседних элементов nums: nums[i]-nums[i-1]. Для длины меньше двух верните [].
+def raznost(n):
+    if len(n) < 2:
+        return []
+    new = []
+    for i in range(1, len(n)):
+        new.append(n[i] - n[i - 1])
+    return new
+print(raznost([0, 12, 0, 123, 31, 0, 45]))
