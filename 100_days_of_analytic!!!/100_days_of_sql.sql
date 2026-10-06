@@ -50,3 +50,10 @@ from orders
 group by status
 order by status
 
+--- 9 - Выведите city, n городов, где зарегистрировано минимум два пользователя. Порядок: city.
+select city, count(registered) as cnt
+from users
+group by city
+having count(registered) >= 2
+order by city
+
