@@ -93,3 +93,84 @@ def raznost(n):
         new.append(n[i] - n[i - 1])
     return new
 print(raznost([0, 12, 0, 123, 31, 0, 45]))
+
+#10 Верните новый список nums, сдвинутый вправо на k позиций. k — целое неотрицательное. Для пустого списка верните [].
+nums = [1, 2, 3, 4, 5]
+def cikl(n, k):
+    if len(n) == 0:
+        return []
+    if k < 0:
+       return None
+    new = []
+    for i in range(len(n)):
+        s = (i - k) % len(n)
+        new.append(n[s])
+    return new
+print(cikl(nums, 2))
+
+#11 Верните True, если nums не убывает. Пустой список и один элемент считаются неубывающими.
+nums = [1, 2, 3, 4, 1]
+def ne(n):
+    if n == [] or len(n) == 1:
+        return True
+    for i in range(len(n) - 1):
+        if n[i + 1] < n[i]:
+            return False
+    return True
+print(ne(nums))
+
+#12 Верните последовательные блоки nums длины k. Последний может быть короче. k — положительное целое.
+nums = [1, 2, 3, 4, 5, 6]
+def chank(n, k):
+    if k < 1:
+        return []
+    new = []
+    for i in range(0, len(n), k):
+        new.append(list(n[i:i+k]))
+    return new
+print(chank(nums, 2))
+
+#13 На входе список списков parts. Верните их элементы в одном списке, сохранив порядок. Рекурсивно не раскрывайте.
+parts = [
+    [1, 2],        
+    [3, 4, 5],      
+    [6, [7, 8]]     
+]
+def rak(n):
+    new = []
+    for i in n:
+        for j in i:
+            if j not in new:
+                new.append(j)
+    return new       
+print(rak(parts))
+
+#14 Из values удалите только None. Сохраните 0, False и пустую строку.
+values = [None, 10, 0, False, "", "text", None, 3.14]
+def withoutNone(v):
+    if len(v) == 0:
+        return None
+    new = []
+    for i in v:
+        if i != None:
+            new.append(i)
+    return new
+print(withoutNone(values))
+
+#15 Для целого n верните сумму цифр его абсолютного значения.
+def sumdigit(n):
+    a = str(abs(n))
+    s = 0
+    for i in a:
+        s += int(i)
+    return s
+print(sumdigit(-123))
+
+#16 Верните True, если строка s читается одинаково слева направо и справа налево. Регистр, пробелы и знаки учитывайте.
+st = 'Шалаш '
+def is_palindrome(s):
+    s = s.lower().strip()
+    if s == s[::-1]:
+        return True
+    return False
+print(is_palindrome(st))
