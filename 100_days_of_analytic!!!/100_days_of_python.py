@@ -174,3 +174,115 @@ def is_palindrome(s):
         return True
     return False
 print(is_palindrome(st))
+
+#17
+#'привет___мир'
+def withoutspace(s):
+    if len(s) == 0:
+        return ''
+    new = s.strip()
+    res = ''
+    for i in range(len(new)):
+        if new[i] != ' ':
+            res += new[i]
+        elif new[i] == ' ' and new[i - 1] != ' ':
+            res += new[i]
+    return res
+print(withoutspace('  Привет     мир  '))
+
+#18 Верните словарь частот каждого символа строки s. Регистр и пробелы значимы.
+def slo(s):
+    if len(s) == 0:
+        return {}
+    new = {}
+    for i in range(len(s)):
+        if s[i] not in new:
+            new[s[i]] = 1
+        else:
+            new[s[i]] += 1
+    return new
+print(slo('Aaba '))
+
+#19 Верните первый символ s, встречающийся ровно один раз, либо None.
+stroka = 'swiss'
+def thefirstone(s):
+    if len(s) == 0:
+        return None
+    new = {}
+    for i in s:
+        if i not in new:
+            new[i] = 1
+        elif i in new:
+            new[i] += 1
+    for i in new:
+        if new[i] == 1:
+            return i
+print(thefirstone(stroka))
+
+#20 Верните True, если строки a и b содержат одинаковые символы с одинаковыми частотами. Нормализацию не выполняйте.
+s1 = 'listen'
+s2 = 'silent'
+def similar(a, b):
+    if len(a) != len(b):
+        return False
+    if a == b:
+        return True 
+    dict_a = {}
+    dict_b = {}
+    for i in a:
+        if i not in dict_a:
+            dict_a[i] = 1
+        else:
+            dict_a[i] += 1
+    for i in b:
+            if i not in dict_b:
+                dict_b[i] = 1
+            else:
+                dict_b[i] += 1
+    c = 0
+    for i in dict_a:
+        if i in dict_b and dict_a[i] == dict_b[i]:
+            c += 1
+    if c == len(dict_b):
+        return True
+    else:
+        return False
+
+print(similar(s1, s2))
+
+#21
+nums = [1, 2, 3, 1]
+def is_palindrome(n):
+    if n == []:
+        return True
+    new = {}
+    for i in n:
+        if i not in new:
+            new[i] = 1
+        elif i in new:
+            new[i] += 1
+    c = 0
+    for i in new:
+        if new[i] % 2 != 0:
+            c += 1
+    if c > 1:
+        return False
+    return True
+print(is_palindrome(nums))
+
+#22
+words = ["flower", "flow", "flight"]
+def lon(w):
+    if w == []:
+        return '' 
+    w_sorted = sorted(w)
+    first = w_sorted[0]
+    last = w_sorted[-1]
+    new = ''
+    for i in range(min(len(first), len(last))):
+        if first[i] == last[i]:
+          new += first[i]
+        else:
+          break 
+    return new
+print(lon(words))

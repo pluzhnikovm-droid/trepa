@@ -131,3 +131,66 @@ join employees b
 on e.boss = b.eid
 where e.salary > b.salary  
 order by e.eid
+
+--- 17 - Верните eid, name всех сотрудников, чьё имя встречается больше одного раза. Порядок: eid.
+with dd as (
+    select eid, name, count(name) over (partition by name) as cnt
+    from employees
+)
+select eid, name  
+from dd 
+where cnt > 1
+order by eid 
+
+--- 18 - Выведите uid с paid-заказом и в январе, и в феврале 2026 года. Порядок: uid.
+select uid  
+from orders 
+where status = 'paid' and day >= '2026-01-01' and day < '2026-03-01'
+group by uid  
+having count(distinct date_trunc('month', day)) = 2
+
+--- 19 - Выведите uid с paid-покупками в январе, но без paid-покупок в феврале 2026. Порядок: uid.
+select uid  
+from orders 
+where status = 'paid' and day >= '2026-01-01' and day < '2026-02-01' and uid not in (
+    select uid 
+    from orders
+    where status = 'paid' and day >= '2026-02-01' and day < '2026-03-01'
+)
+group by uid 
+
+--- 20 - Для каждого city выведите conversion — долю пользователей хотя бы с одним paid-заказом 
+--- среди всех зарегистрированных в этом городе. Не проценты. Порядок: city.
+with dd as (
+    select distinct u.uid as users_with_paid, u.city
+from users u
+join orders o
+on u.uid = o.uid 
+where status = 'paid'
+)
+select dd.city, (count(dd.users_with_paid) * 1.0 / (select count(ul.uid)
+from users ul
+where ul.city = dd.city)) as conversation 
+group by dd.city 
+order by dd.city
+
+--- 21 - Выведите uid, oid первого заказа любого статуса. Порядок событий: day, затем oid.
+--- Порядок результата: uid.
+with dd as (
+    select uid, oid, row_number() over (partition by uid order by day, oid) as rn
+from orders 
+)
+select uid, oid
+from dd 
+where rn = 1
+order by uid 
+
+--- 22 - Выведите uid, oid последнего заказа любого статуса по (day, oid). Порядок результата: uid.
+with dd as (
+    select uid, oid, row_number() over (partition by uid order by day desc, oid) as rn 
+    from orders
+)
+select uid, oid
+from dd 
+where rn = 1
+order by uid 
