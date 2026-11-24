@@ -194,3 +194,163 @@ select uid, oid
 from dd 
 where rn = 1
 order by uid 
+
+--- 23 - Выведите uid, oid второго paid-заказа по (day, oid).
+--- Клиентов с менее чем двумя такими заказами исключите. Порядок: uid.
+with dd as (
+    select uid, oid, row_number() over (partition by uid order by day, oid) as rn,
+    count(oid) over (partition by uid) cnt
+    from orders
+    where status = 'paid'
+)
+select uid, oid 
+from dd 
+where rn = 2 and cnt >= 2
+order by uid 
+
+--- 24 - Для каждого заказа любого статуса выведите oid, running — сумму amount текущего и всех 
+--- предыдущих заказов клиента по (day, oid). Порядок результата: oid.
+select oid, sum(amount) over (partition by uid order by day, oid) as running
+from orders
+order by oid
+
+
+--- 25 - Для каждого заказа выведите oid, previous — amount предыдущего заказа того же uid по (day, oid);
+--- для первого NULL. Учитывайте все статусы. Порядок: oid.
+select oid, lag(amount) over (partition by oid order by day, oid) previous 
+from orders
+order by oid
+
+--- 26 - Для каждого заказа любого статуса выведите oid, gap — число календарных дней до следующего
+--- заказа клиента по (day, oid); для последнего NULL. Порядок: oid.
+select oid, lead(day) over (partition by uid order by day, oid) - day as gap 
+from orders
+order by oid 
+
+--- 27 - Выведите eid, salary сотрудников с одной из двух наибольших различных известных зарплат в своём
+--- dept. При равенстве оставляйте всех. Порядок: eid.
+with dd as (
+    select eid, salary, dense_rank() over (partition by dept order by salary desc) as dr  
+    from employees
+    where salary is not null
+)
+select eid, salary 
+from dd 
+where dr <= 2 
+order by eid
+
+--- 28 - Выведите eid, salary, где salary строго больше среднего известных зарплат dept. Порядок: eid.
+with dd as (
+    select eid, salary, avg(salary) over (partition by dept) as avgg
+    from employees
+)
+select eid, salary
+from dd 
+where salary > avgg
+order by eid 
+
+--- 29 - Для каждого заказа любого статуса выведите oid, share = amount / сумма amount этого клиента. Порядок: oid.
+select oid, amount * 1.0 / sum(amount) over (partition by uid) as share 
+from orders
+order by oid
+
+--- 30 - Для каждого заказа выведите oid, moving — среднее amount текущего и максимум двух предыдущих 
+--- заказов клиента по (day, oid). Любые статусы; для первых строк используйте доступные заказы. Порядок: oid.
+select oid, avg(amount) over (
+    partition by uid
+    order by day, oid
+    rows between 2 preceding 
+    and current row
+) as moving
+from orders
+order by oid
+
+--- 31 - Выведите n_rows — число строк logs, n_values — число непустых value,
+--- n_users — число различных uid. Одна строка.
+select count(*) as n_rows, count(value) as n_values, 
+count(distinct uid) as n_users
+from logs
+
+--- 32 - Выведите rid, value, заменив отсутствующий value нулём. Порядок: rid.
+select rid, coalesce(value, 0)
+from logs
+order by rid 
+
+--- 33 - 
+with dd as (
+    select uid, value, row_number() over (partition by uid order by rid desc) rn
+from logs 
+)
+select uid, value 
+from dd 
+where rn = 1
+order by uid
+
+--- 34 - Найдите пары uid, value, которые встречаются больше одного раза,
+--- и выведите n. NULL при группировке считайте отдельным значением. Порядок: uid, value; NULL первым.
+with dd as (
+    select uid, value, count(*) over (partition by uid, value) as n
+    from logs
+)
+select distinct uid, value, n  
+from dd 
+where n > 1
+order by uid, value nulls first 
+
+--- 35 - Выведите rid, tag после удаления пробелов по краям и перевода
+--- в нижний регистр; NULL сохраните. Порядок: rid
+select rid, lower(trim(tag)) tag 
+from logs
+order by rid 
+
+--- 36 - Выведите uid, missing_share — долю строк с NULL в value для каждого пользователя. Порядок: uid.
+select uid, avg(case when value is null then 1.0 else 0 end) as missing_share
+from logs
+group by uid
+order by uid 
+
+--- 37 - Выведите различные uid из logs, отсутствующие среди непустых uid в blocked. Порядок: uid.
+select dictinct uid 
+from logs 
+where uid not in (
+    select uid 
+    from blocked 
+    where uid is not null 
+)
+order by uid 
+
+--- 38 - Для каждого uid найдите value из строки с наибольшим rid среди строк с непустым value.
+--- Пользователей без известных значений исключите. Выведите uid, value по uid.
+with dd as (
+    select uid, value, row_number() over (partition by uid order by rid desc) as rn  
+from logs 
+where value is not null  
+) 
+select uid, value 
+from dd 
+where rn = 1 
+
+--- 39 - 
+select rid, (case when value is not null then value else avg(value) over (PARTItion by uid) end) as filled
+from logs 
+order by rid 
+
+--- 40 - 
+select uid, count(distinct value) as n_distinct
+from logs
+where value is not null
+group by uid
+having count(DISTINCT value) >= 2 
+order by uid 
+
+--- 41 - 
+select day, count(distinct uid)
+from events
+group by day 
+order by day
+
+--- 42 - 
+select step, count(distinct uid) users
+from events 
+group by step 
+order by step 

@@ -286,3 +286,266 @@ def lon(w):
           break 
     return new
 print(lon(words))
+
+#23 
+def spis(s):
+    if len(s) == 0:
+        return []
+    new = []
+    for i in range(len(s)):
+        if i > 0 and s[i] == s[i - 1]:
+            continue
+        c = 1
+        current_s = s[i]
+        for j in range(i + 1, len(s)):
+            if s[j] == current_s:
+                c += 1
+            else:
+                break
+        new.append([current_s, c])
+
+    return new
+print(spis('aaabbbcccaaa'))
+
+#24 
+sn = [['a', 3], ['b', 2], ['c', 1]]
+def spis2(n):
+    if len(n) == 0:
+        return ''
+    new = ''
+    for i in n:
+        new += i[0] * i[1]
+    return new
+print(spis2(sn))
+
+#25
+s = '(())()'
+def skobki(n):
+    if len(n) == 0:
+        return True
+    c = 0
+    for i in n:
+        if i == '(':
+            c += 1
+        elif i == ')':
+            c -= 1
+        if c < 0:
+            return False
+    if c == 0:
+        return True
+    else:
+        return False
+print(skobki(s))
+
+#26 s содержит только ()[]{}. Верните True, если все скобки корректно вложены и закрыты.
+n = '()[]}'
+def solve(s):
+    pairs = {')':'(',']':'[','}':'{'}
+    stack = []
+    for ch in s:
+        if ch not in pairs:
+            stack.append(ch)
+        elif not stack or stack.pop() != pairs[ch]:
+            return False
+    return not stack
+print(solve(n))
+
+#27
+st = 'кот кот кот, собака кот'
+def chastota(s):
+    if len(s) == 0:
+        return {}
+    s = s.lower().split()
+    new = {}
+    for i in s:
+        if i not in new:
+            new[i] = 1
+        else:
+            new[i] += 1
+    return new
+print(chastota(st))
+
+#28
+st = 'ddd ajajajaj oooooooooo aa'
+def longest(s):
+    s = s.split()
+    if len(s) == 0:
+        return None
+    new = ''
+    for i in s:
+        if len(i) > len(new):
+            new = i
+    return new
+print(longest(st))
+
+#29 
+small = "aab"
+big = "aabc"
+def pos(s1, s2):
+    c = 0
+    for i in s2:
+        if c < len(s1) and i == s1[c]:
+            c += 1
+    return c == len(s1)
+print(pos(small, big))
+
+#30
+s1 = "10, 20, -5, +3, , 7"
+def ss(s):
+    s = s.split(',')
+    new = 0
+    for i in s:
+        if i.strip() != '':
+            i = int(i)
+            new += i
+
+    return new
+print(ss(s1))
+
+#31
+nums = [5, 2, 8, -3, 10]
+def min_n(n):
+    if len(n) == 0:
+        return None
+    min = n[0]
+    for i in n:
+        if i < min:
+            min = i
+    return min
+print(min_n(nums))
+
+#32 Верните среднее арифметическое nums или None для пустого списка.
+nums = [5, 2, 8, -3, 10]
+def arif(n):
+    if len(n) == 0:
+        return None
+    new = 0
+    for i in n:
+        new += i
+    new = new / (len(n) + 1)
+    return new
+print(arif(nums))
+
+#33
+nums = [1, 3, 5, 7, 10]
+lo = 3
+hi = 7
+def lohi(n, l, h):
+    if len(n) == 0:
+        return None
+    new = []
+    for i in n:
+        if i == l: 
+            new.append(i)
+        elif i > l and i < h:
+            new.append(i)
+        elif i == h:
+            new.append(i)
+    return new
+print(lohi(nums, lo, hi))
+
+#34 
+nums = [2, 3, 2, 5]
+def sl(n):
+    if len(n) == 0:
+        return None
+    new = {}
+    for i in n:
+        new[i] = i**2
+    return new
+print(sl(nums)) 
+
+#35 
+words = ['cat', 'hi', 'dog', 'hello', 'go']
+def leeen(w):
+    if len(w) == 0:
+        return {}
+    new = {}
+    for i in range(len(w)):
+        x = len(w[i])
+        new2 = []
+        for j in w:
+            if len(j) == x:
+                new2.append(j)
+        new[x] = new2 
+    return new
+print(leeen(words))
+
+#36
+a1 = {'x': 10, 'y': 20}
+b1 = {'x': 5, 'z': 7}
+def kluc(a, b):
+    new = {}
+    for i in a:
+        if i in b:
+            new[i] = b[i] + a[i]
+    return new
+print(kluc(a1, b1))
+
+#37 
+nums1 = [4, 2, 5, 2, 7, 3]
+nums2 = [2, 3, 4, 8]
+def por(n1, n2):
+    new = []
+    for i in n1:
+        if i in n2 and i not in new:
+            new.append(i)
+    return new 
+print(por(nums1, nums2))
+
+#38 
+nums = [4, 2, 4, 7, 3, 2, 5]
+banned = [2, 5]
+def dd(n, b):
+    new = [] 
+    for i in n: 
+        if i not in b:
+            new.append(i) 
+    return new 
+print(dd(nums, banned))
+
+#39 
+num = 7
+def fac(n):
+    if n == 0:
+        return 1 
+    fact = n    
+    for i in range(1, n):
+        s = i 
+        fact = fact * s 
+    return fact
+print(fac(num))
+
+#40 
+num = 5
+def fibo(n):
+    if n == 1:
+        return [0]
+    new = [0, 1]
+    for i in range(1, n - 1):
+        s = new[i] + new[i - 1] 
+        new.append(s)
+    return new 
+print(fibo(num))
+
+#41
+num = 5
+def prostoe(n):
+    if n < 2:
+        return False 
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+    return True 
+print(prostoe(num))
+
+#42
+coins = [1, 2, 5]
+amount = 11
+def summ(c, a):
+    counter = 0
+    for i in range(1, c + 1):
+        я не буду решать эту залупу
+
+
+        
